@@ -1,4 +1,4 @@
-// Vendored from PRODUCT-TEMPLATE/core/mcp/trust.js (commit f047d6b, 2026-06-10). Do not edit here; update the source and re-vendor.
+// Vendored from a shared MCP core (2026-06-10). Keep it in step with that source.
 /**
  * Untrusted-data labeling for MCP tool results.
  *

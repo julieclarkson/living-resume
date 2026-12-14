@@ -1,6 +1,6 @@
 {
   "name": "living-resume",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Never update your résumé again. One evidence-backed ledger builds your PDF, Word file, web page, JSON Resume, and LinkedIn packet, and you approve every line. Works in Claude and ChatGPT (plugins), plus Codex, Cursor, VS Code, and Claude Code. Zero dependencies.",
   "type": "module",
   "bin": {

@@ -16,7 +16,7 @@ export const ENGINE = path.resolve(path.dirname(fileURLToPath(import.meta.url)),
 export const PRODUCT = path.resolve(ENGINE, '..');
 export const DEFAULT_HOME = path.join(os.homedir(), 'Living-Resume');
 
-// Per-user state outside any workspace (the license cache and the remembered workspace).
+// Per-user state outside any workspace (the remembered workspace).
 export const stateDir = () => process.env.LIVING_RESUME_STATE_DIR || path.join(os.homedir(), '.living-resume');
 const rememberFile = () => path.join(stateDir(), 'workspace.json');
 // The workspace the user picked at resume_init, so the next conversation (a new MCP process) finds it.
@@ -195,22 +195,6 @@ export function links(L) {
   };
 }
 export const hostOf = (u) => { try { return new URL(u).host.replace(/^www\./, ''); } catch { return ''; } };
-
-// case-study-maker event logs under projectsRoot: <project>/.case-study/events.json,
-// one or two folders deep (for grouped folders). Excluded names are skipped;
-// dot folders, node_modules, and symlinks are never followed.
-export function projectEventFiles(root, exclude = new Set()) {
-  const out = [];
-  const skip = (name) => name.startsWith('.') || name === 'node_modules' || exclude.has(name);
-  const dirs = (d) => { try { return fs.readdirSync(d, { withFileTypes: true }).filter((e) => e.isDirectory() && !e.isSymbolicLink() && !skip(e.name)).map((e) => e.name); } catch { return []; } };
-  const events = (d) => { const f = path.join(d, '.case-study', 'events.json'); try { return fs.lstatSync(f).isFile() ? f : null; } catch { return null; } };
-  for (const a of dirs(root)) {
-    const f = events(path.join(root, a));
-    if (f) { out.push({ project: a, file: f }); continue; }
-    for (const b of dirs(path.join(root, a))) { const g = events(path.join(root, a, b)); if (g) out.push({ project: `${a}/${b}`, file: g }); }
-  }
-  return out.sort((x, y) => x.project.localeCompare(y.project));
-}
 
 // One writer at a time per workspace (CLI runs, MCP tool calls, two terminals).
 // A lock older than 10 minutes is treated as left behind by a crash.

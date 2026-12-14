@@ -119,7 +119,8 @@ const HEAD = [
   ['volunteer', /^(volunteer|volunteering|volunteer experience|community|community involvement|boards?|board service|board (?:&|and) community|community (?:&|and) board service)$/],
   ['contact', /^(contact|contact information|contact info)$/],
   ['publications', /^(publications|speaking|talks|presentations|speaking engagements|publications (?:&|and) (?:speaking|talks|presentations)|(?:speaking|talks|presentations) (?:&|and) publications|publications,? talks(?:,? and presentations)?)$/],
-  ['other', /^(projects|languages|honors|honors (?:&|and) awards|awards|awards (?:&|and) honors|patents|interests|references)$/],
+  ['interests', /^(interests|personal interests|hobbies|hobbies (?:&|and) interests|interests (?:&|and) hobbies|outside of work|outside work)$/],
+  ['other', /^(projects|languages|honors|honors (?:&|and) awards|awards|awards (?:&|and) honors|patents|references)$/],
 ];
 // Locations: "Austin, TX", "Raleigh, North Carolina", "Remote", "Hybrid", "Austin, TX / Remote".
 const REGIONS = 'Alabama|Alaska|Arizona|Arkansas|California|Colorado|Connecticut|Delaware|Florida|Georgia|Hawaii|Idaho|Illinois|Indiana|Iowa|Kansas|Kentucky|Louisiana|Maine|Maryland|Massachusetts|Michigan|Minnesota|Mississippi|Missouri|Montana|Nebraska|Nevada|New Hampshire|New Jersey|New Mexico|New York|North Carolina|North Dakota|Ohio|Oklahoma|Oregon|Pennsylvania|Rhode Island|South Carolina|South Dakota|Tennessee|Texas|Utah|Vermont|Virginia|Washington|West Virginia|Wisconsin|Wyoming|Ontario|Quebec|British Columbia|Alberta|Canada|USA|United States|United Kingdom|England|Scotland|Ireland|Germany|France|India|Australia|Mexico';
@@ -209,6 +210,8 @@ export function fromText(text, source = 'résumé') {
   if (top[0] && top[0].split(/\s+/).length <= 5) draft.person.name = top[0] === top[0].toUpperCase() && /\p{Lu}/u.test(top[0]) ? titleCase(top[0]) : top[0];
   if (top[1] && top[1].length <= 140) draft.headline = top[1];
   if (sections.summary?.length) draft.summary = sections.summary.map((l) => l.trim()).join('\n').replace(/([^\n])\n(?!\n)/g, '$1 ').trim();
+  // "Interests" is a real section ("Outside of work"): one line, bullets joined with commas.
+  if (sections.interests?.length) { const it = sections.interests.map((l) => l.trim().replace(/^[•·*-]\s*/, '')).filter(Boolean); if (it.length) draft.interests = it.join(it.some((x) => /[.,;]$/.test(x) || x.split(' ').length > 6) ? ' ' : ', '); }
   // Experience: an entry starts at a line with a date range; title/org come from the lines just above it.
   const ex = sections.experience || [];
   let role = null; let pending = [];
@@ -269,7 +272,8 @@ export function fromText(text, source = 'résumé') {
   draft.roles = draft.roles.filter((x) => x.title || x.org);
   if (!draft.roles.length && ex.length) draft.unplacedLines = ex.map((l) => l.trim()).filter(Boolean);
   draft.unplaced.push(...draft.unplacedLines);
-  draft.unplaced.push(...(sections.other || []).map((l) => l.trim()).filter(Boolean));
+  draft.unplacedOther = (sections.other || []).map((l) => l.trim()).filter(Boolean);
+  draft.unplaced.push(...draft.unplacedOther);
   for (const l of (sections.education || []).map((x) => x.trim()).filter(Boolean)) draft.education.push({ text: l });
   for (const l of (sections.skills || []).map((x) => x.trim()).filter(Boolean)) for (const s of l.split(/\s*[,;•·|]\s*/)) if (s.length > 1 && s.length < 60) draft.skills.push(s.replace(/^[-*]\s*/, ''));
   for (const l of (sections.certifications || []).map((x) => x.trim()).filter(Boolean)) draft.certifications.push({ name: l.replace(/^[-*•]\s*/, '') });
@@ -333,6 +337,8 @@ export function toProposals(draft, { ledger, prefix, evidence }) {
   if (Object.keys(basics).length) proposals.push({ id: pid(), kind: 'basics', text: Object.entries(basics).map(([k, v]) => `${k}: ${v}`).join(' · '), fields: basics, reason: `Contact details found in your ${draft.source}. Approve only what you want shown.`, evidence, status: 'proposed' });
   if (draft.headline && !P.headline) add('person.headline', draft.headline);
   if (draft.summary && !ledger.summary) add('summary', draft.summary);
+  // Outside of work: web page and JSON only until the user says it belongs on the PDF too.
+  if (draft.interests && !ledger.interests) { add('interests', draft.interests); proposals[proposals.length - 1].surfaces = ['web', 'json']; }
   const used = new Set((ledger.experience || []).map((r) => r.id));
   for (const r of draft.roles) {
     if (!r.title && !r.org) continue;

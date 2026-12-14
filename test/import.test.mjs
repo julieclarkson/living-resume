@@ -166,7 +166,7 @@ test('import says which headings it did not place, and places publications', () 
   const f = path.join(dir, 'cv.txt');
   fs.writeFileSync(f, fs.readFileSync(path.join(ROOT, 'test', 'fixtures', 'elena.txt'), 'utf8') + '\nHONORS & AWARDS\nOperator of the Year, 2019\n');
   const r = cli(['import', f], { dir }); assert.equal(r.code, 0, r.out);
-  assert.match(r.out, /Not placed \(check these\): HONORS & AWARDS/);
+  assert.match(r.out, /Not placed \(check these\):\n {4}HONORS & AWARDS:\n {4}Operator of the Year, 2019/);
   const pubs = fs.readdirSync(path.join(dir, 'proposals')).map((x) => JSON.parse(fs.readFileSync(path.join(dir, 'proposals', x), 'utf8'))).filter((x) => x.section === 'publications');
   assert.equal(pubs.length, 2);
 });
@@ -224,4 +224,11 @@ test('LinkedIn education keeps the end year', async () => {
   const d = fromLinkedInFiles(readZip(zip(LI)));
   const { proposals } = toProposals(d, { ledger: { person: {} }, prefix: 't', evidence: 'x' });
   assert.ok(proposals.some((p) => p.section === 'education' && p.text === 'BS Computer Science, UT Austin, 2018'));
+});
+
+test('Interests is its own section: proposed for the web page and JSON, never "not placed"; other unknown headings show their lines', () => {
+  const d = fromText('Sam Rivera\nProduct Designer\n\nEXPERIENCE\nDesigner, Acme, Austin, TX   2019 - 2024\n- Led design for a scheduling app\n\nINTERESTS\nTrail running, woodworking\n\nAWARDS\nBest in Show, 2021');
+  assert.equal(d.interests, 'Trail running, woodworking');
+  assert.ok(!d.unplacedHeadings.includes('INTERESTS'));
+  assert.deepEqual(d.unplacedOther, ['AWARDS:', 'Best in Show, 2021']);
 });

@@ -146,7 +146,7 @@ export function jsonResume(L, { site } = {}) {
     interests: shows(L.interests, S) ? [{ name: 'Outside of work', keywords: interestList(L.interests.text) }] : [],
     'x-interests-text': shows(L.interests, S) ? L.interests.text : undefined,
     'x-skills-text': pub(L.skills).map((s) => ({ name: s.name, text: s.text })),
-    'x-how-i-work': { items: pub(L.howIWork?.items).map((i) => i.text), note: L.howIWork?.note, noteLink: safeUrl(L.howIWork?.noteLink) || undefined },
+    'x-how-i-work': pub(L.howIWork?.items).length ? { items: pub(L.howIWork?.items).map((i) => i.text), note: L.howIWork?.note, noteLink: safeUrl(L.howIWork?.noteLink) || undefined } : undefined,
     meta: { ...(links(L).resumeJson ? { canonical: links(L).resumeJson } : {}), version: '3.0.0', lastModified: new Date().toISOString().slice(0, 10) },
   };
 }
@@ -219,7 +219,7 @@ ul{margin:2px 0 0;padding-left:16px}li{margin:0 0 4px}p{margin:0}table{border-co
 // ── Hostable web page (dist/index.html) ──────────────────────────────────
 // A complete, standalone résumé page for anyone without their own site template:
 // no JavaScript, strict CSP, JSON-LD for search and AI agents, one breakpoint.
-// Free tier adds one small credit link in the footer (never on the PDF).
+// One small credit link in the footer (never on the PDF), unless settings.json says "credit": false.
 export function webPage(L, { credit = null, pdfHref = '', jsonHref = 'resume.json' } = {}) {
   const S = 'web'; const p = L.person || {}; const lk = links(L);
   const when = dateFormat(L, S);

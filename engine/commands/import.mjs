@@ -55,7 +55,7 @@ console.log(`✓ Imported your ${draft.source} (${got.kind === 'linkedin' ? 'str
 const basics = proposals.find((x) => x.kind === 'basics'); if (basics) console.log(`  Contact details to confirm: ${basics.text}`);
 console.log(`  Roles outlined: ${roles.length} (hidden until one of their lines is approved)`);
 console.log(`  Lines waiting for your review: ${proposals.length}`);
-if (draft.unplacedHeadings?.length) console.log(`  Not placed (check these): ${draft.unplacedHeadings.join(', ')}`);
+if (draft.unplacedHeadings?.length) { const all = draft.unplacedOther || draft.unplacedHeadings; const u = all.slice(0, 30); console.log(`  Not placed (check these):\n${u.map((l) => `    ${l}`).join('\n')}${all.length > 30 ? '\n    …' : ''}`); }
 if (draft.unplacedLines?.length) console.log(`  Not placed (check these lines):\n${draft.unplacedLines.slice(0, 40).map((l) => `    ${l}`).join('\n')}${draft.unplacedLines.length > 40 ? `\n    … and ${draft.unplacedLines.length - 40} more in imports/${stamp}.draft.json` : ''}`);
 // An earlier import whose lines are still waiting: this one may replace it.
 const earlier = new Map();

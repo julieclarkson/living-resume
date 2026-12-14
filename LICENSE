@@ -1,6 +1,50 @@
 Living Résumé
 Copyright (c) 2026 Jacobus Company, LLC. All rights reserved.
 
-DRAFT LICENSE: have an attorney review before release.
+FREE USE LICENSE
 
-This software is licensed, not sold. You may install and use it to maintain your own résumé. Pro features require an active Living Résumé Pro subscription. You may not redistribute, sublicense, or resell the software or remove license checks. The software is provided "as is", without warranty of any kind.
+1. Permission. Jacobus Company, LLC grants you a free, personal, non-exclusive,
+   non-transferable, revocable license to download, install, and use Living
+   Résumé (the "Software") to create and maintain your own résumé and to look
+   for work for yourself. You may make copies only as needed for that use and
+   for backup.
+
+2. Restrictions. You may not sell, rent, lease, sublicense, or otherwise
+   distribute the Software or any modified version of it; offer it, or a
+   service built on it, to others for a fee; or remove this notice. All rights
+   not expressly granted here are reserved.
+
+3. Your content. Your résumé and everything you create with the Software
+   belong to you. You are solely responsible for its accuracy and for what you
+   send or publish.
+
+4. No warranty. THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITH ALL
+   FAULTS AND WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT
+   NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+   PURPOSE, TITLE, NON-INFRINGEMENT, AND ACCURACY. THE SOFTWARE IS AN EARLY
+   RELEASE THAT IS STILL BEING TESTED. YOU USE IT ENTIRELY AT YOUR OWN RISK.
+   IT IS NOT CAREER, LEGAL, FINANCIAL, OR HIRING ADVICE.
+
+5. Limitation of liability. TO THE FULLEST EXTENT PERMITTED BY LAW, IN NO EVENT
+   SHALL JACOBUS COMPANY, LLC OR ITS OWNER, MEMBERS, OR CONTRIBUTORS BE LIABLE
+   FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT, OR
+   OTHERWISE, INCLUDING ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
+   CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR LOST DATA, PROFITS, WAGES, OR
+   OPPORTUNITIES, ARISING FROM OR IN CONNECTION WITH THE SOFTWARE OR ITS USE.
+   BECAUSE THE SOFTWARE IS FREE, TOTAL LIABILITY FOR ANY CLAIM IS LIMITED TO
+   ZERO DOLLARS (US $0), OR WHERE THAT IS NOT ALLOWED, THE SMALLEST AMOUNT THE
+   LAW ALLOWS.
+
+6. Third parties. The Software works with services owned by others (AI tools,
+   LinkedIn, job boards, hosting). Jacobus Company, LLC is not affiliated with
+   or responsible for them; your use of them is under their terms.
+
+7. Termination. This license ends automatically if you break it. Sections 3
+   through 8 survive.
+
+8. Terms and law. The Terms of use at
+   https://living-resume.julieclarkson.com/terms also apply. This license is
+   governed by the laws of the State of North Carolina, USA.
+
+Third-party components keep their own licenses: Instrument Sans and DejaVu
+fonts (see engine/pdf/fonts/LICENSE-DejaVu.txt and engine/lib/render.mjs).

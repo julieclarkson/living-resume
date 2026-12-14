@@ -1,5 +1,5 @@
 {
-  "about": "Capability statement facts (Pro). Leave company empty to skip it. Leave any row's value empty until it's true; empty rows are not printed.",
+  "about": "Capability statement facts (needs Google Chrome to build). Leave company empty to skip it. Leave any row's value empty until it's true; empty rows are not printed.",
   "company": "",
   "tagline": "",
   "principalTitle": "Principal",

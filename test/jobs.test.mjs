@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import http from 'node:http';
-import { cli, cliAsync, workspace, ROOT, fakePolar, storeConfig, tmp } from './helpers.mjs';
+import { cli, cliAsync, workspace, ROOT, tmp } from './helpers.mjs';
 import { listingId, htmlToText } from '../engine/lib/boards.mjs';
 const GH1 = listingId('gh', 'acme', 'gh-acme-1'); const GH3 = listingId('gh', 'acme', 'gh-acme-3'); const LV1 = listingId('lv', 'beta', 'lv-beta-aaa-111');
 
@@ -65,13 +65,11 @@ const boards = http.createServer((req, res) => {
 });
 const wdQueries = [];
 await new Promise((r) => boards.listen(0, '127.0.0.1', r));
-const polar = await fakePolar({ LRPRO_GOOD_KEY_1234: { status: 'granted' } });
-after(async () => { await polar.close(); await new Promise((r) => boards.close(r)); });
+after(async () => { await new Promise((r) => boards.close(r)); });
 
 const proEnv = async () => {
-  const base = tmp('jobs-pro');
-  const env = { LIVING_RESUME_POLAR_API: polar.url, LIVING_RESUME_PRODUCT_CONFIG: storeConfig(base), LIVING_RESUME_STATE_DIR: path.join(base, 'state'), LIVING_RESUME_BOARDS_ORIGIN: `http://127.0.0.1:${boards.address().port}` };
-  assert.equal((await cliAsync(['license', 'activate', 'LRPRO_GOOD_KEY_1234'], { env })).code, 0);
+  const base = tmp('jobs-run');
+  const env = { LIVING_RESUME_STATE_DIR: path.join(base, 'state'), LIVING_RESUME_BOARDS_ORIGIN: `http://127.0.0.1:${boards.address().port}` };
   return env;
 };
 const CRIT = { looking_for: 'Remote contract front-end work, nothing in crypto', titles: ['front-end developer'], work_type: ['contract'], remote: 'required', avoid: ['crypto'],
@@ -85,12 +83,6 @@ test('criteria: saved from plain settings, validated, and described back in plai
   assert.notEqual(cli(['jobs', 'criteria', '--set', '{"companies":[{"name":"X","board":"monster:x"}]}'], { dir }).code, 0);
   assert.notEqual(cli(['jobs', 'criteria', '--set', '{"companies":[{"name":"X","board":"greenhouse:../../etc"}]}'], { dir }).code, 0);
   assert.notEqual(cli(['jobs', 'criteria', '--set', '{"admin":true}'], { dir }).code, 0);
-});
-
-test('find (Pro is required)', async () => {
-  const dir = ready();
-  const r = await cliAsync(['jobs', 'find'], { dir, env: { LIVING_RESUME_PRODUCT_CONFIG: storeConfig(tmp('jobs-free')) } });
-  assert.equal(r.code, 3); assert.match(r.out, /Daily job matches/);
 });
 
 test('find: reads all three boards, screens, holds injections, ranks, and writes an escaped page with Apply buttons', async () => {

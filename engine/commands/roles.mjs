@@ -3,12 +3,11 @@
 // roles show <slug>              print that role's version, line by line, with ledger ids
 // roles set <slug> '<json>'      change a role's choices: { name, order: [ids], exclude: [ids] } (only on the user's word)
 // A role only chooses from approved lines: headline, order, exclude, and approved
-// alternate wordings (variants). See engine/lib/roles.mjs. Free: one role. Pro (and pre-launch): unlimited.
+// alternate wordings (variants). See engine/lib/roles.mjs.
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadLedger, requireWorkspace, mdPlain, roleShows, shows, rolesInOrder, writeJSON, confined } from '../lib/util.mjs';
 import { listRoles, newRole, validateRole, applyRole, rolesDir } from '../lib/roles.mjs';
-import { proUnlocked, productConfig } from '../lib/license.mjs';
 
 requireWorkspace();
 const [cmd, slug, ...rest] = process.argv.slice(2);
@@ -20,19 +19,13 @@ if (!cmd || cmd === 'list') {
   if (!roles.length) { console.log(MCP ? 'No role versions yet. Start one with resume_role_new (for example slug "ai-product-engineer", name "AI Product Engineer").' : 'No role profiles yet. Start one:  living-resume roles new ai-product-engineer "AI Product Engineer"'); process.exit(0); }
   roles.forEach((r, i) => {
     const errs = validateRole(L, r);
-    const gated = i > 0 && !proUnlocked();
-    console.log(`${errs.length ? '✗' : gated ? '·' : '✓'} ${r.slug.padEnd(28)} ${r.name || ''}${gated ? '  (Pro: built on Pro only)' : ''}`);
+    console.log(`${errs.length ? '✗' : '✓'} ${r.slug.padEnd(28)} ${r.name || ''}`);
     for (const e of errs) console.log(`    ${e}`);
   });
   process.exit(0);
 }
 if (cmd === 'new') {
   if (!slug) { console.error(MCP ? 'Give a short slug and a name for the role version.' : 'Usage: living-resume roles new <slug> "Role name"'); process.exit(1); }
-  if (listRoles().length >= 1 && !proUnlocked()) {
-    const cfg = productConfig();
-    console.error(`Free includes one role profile. More roles are part of Living Résumé Pro.\n  ${cfg.store?.checkoutUrl ? `Upgrade: ${cfg.store.checkoutUrl}` : `Pro opens soon: ${cfg.homepage}`}`);
-    process.exit(3);
-  }
   try { const f = newRole(slug, rest.join(' ') || slug); console.log(MCP ? `✓ Created the ${rest.join(' ') || slug} version. Next: choose its order and exclusions with resume_role_set, and propose any role wording as a variant with role "${slug}".` : `✓ Created ${f}\nAsk your AI tool to "set up my ${rest.join(' ') || slug} résumé" to choose the headline, order, and wording.`); }
   catch (e) { console.error(`✗ ${e.message}`); process.exit(1); }
   process.exit(0);

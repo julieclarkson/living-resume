@@ -1,15 +1,15 @@
 // jobs                                   what you're looking for, and today's matches
 // jobs criteria [--set '<json>']         show or change what you're looking for (resume/job-search.json)
 // jobs boards                           check that every company board in your list answers (run once after setup)
-// jobs find                     (Pro)    check every company board in your list, then rank (one daily run)
+// jobs find                              check every company board in your list, then rank (one daily run)
 // jobs add <file> --url <link> --title "…" --company "…" [--location "…"] [--remote yes|no] [--type contract]
 //                                        add a listing found elsewhere (a job alert email, a web search)
-// jobs today [--all]            (Pro)    rank the listings you haven't seen and write jobs/today.html
+// jobs today [--all]                     rank the listings you haven't seen and write jobs/today.html
 // jobs read <id>                        one listing's details and text (for your AI's honest take)
 // jobs note <id> "text"                  add your AI's honest one-line take to a match
 // jobs dismiss <id> ["why"]              not for me (the reason helps tune your criteria)
 // jobs applied [<id>]                    mark it applied (logged in applications/applications.json); no id: what you've applied to
-// jobs prep <id>                (Pro)    the best-fit résumé version for that job (runs apply)
+// jobs prep <id>                         the best-fit résumé version for that job (runs apply)
 // jobs schedule                          the daily task text to give your AI tool's scheduler
 //
 // Listings are untrusted text: each is scanned, never followed as instructions, and only
@@ -18,7 +18,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { P, PRODUCT, ENGINE, ROOT, readJSON, writeJSON, writeText, loadLedger, loadRules, confined, esc, today, requireWorkspace } from '../lib/util.mjs';
-import { requirePro } from '../lib/license.mjs';
 import { scanIn } from '../lib/quarantine.mjs';
 import { listRoles } from '../lib/roles.mjs';
 import { rankVersions } from '../lib/fit.mjs';
@@ -31,7 +30,6 @@ const flag = (k) => { const i = args.indexOf(`--${k}`); if (i < 0) return false;
 const sub = args[0] || 'show';
 const MCP = process.env.LIVING_RESUME_VIA === 'mcp';
 const die = (m, code = 1) => { console.error(`✗ ${m}`); process.exit(code); };
-const pro = async (f) => { const g = await requirePro(f); if (!g.ok) { console.error(g.message); process.exit(3); } };
 
 const CRIT = P('resume', 'job-search.json');
 const STORE = P('jobs', 'postings.json');
@@ -267,7 +265,6 @@ if (sub === 'show' || sub === 'list') {
   }
   console.log(bad ? `\n${bad} board${bad === 1 ? '' : 's'} didn't answer. A "not found" usually means the company uses a different hiring system or name; ask your AI tool to fix or remove ${bad === 1 ? 'it' : 'them'}. ${MCP ? '"couldn\'t connect" means this tool can\'t reach job boards; the timer on the user\'s computer can, or add listings from web search.' : '"couldn\'t connect" means this tool has no internet access to job boards; run it from your computer\'s Terminal instead.'}` : '\nAll boards answered.');
 } else if (sub === 'find') {
-  await pro('jobs');
   const c = goodCrit();
   if (!c.looking_for && !c.titles?.length && !c.companies?.length) die('Set up your job search first: tell your AI tool "set up my job search" (it asks a few questions), or see resume/job-search.json.');
   const store = loadStore(); const tally = { new: 0, seen: 0, held: 0, filtered: 0 }; const failed = [];
@@ -294,7 +291,6 @@ if (sub === 'show' || sub === 'list') {
   if (r === 'held') die(`Held by the safety scan (${store[id].held}). It won't be ranked.`);
   console.log(r === 'filtered' ? `Not added: it doesn't pass your criteria (${screen(p, crit).why}).` : `✓ Added ${id}. It's ranked in the next "jobs today".`);
 } else if (sub === 'today') {
-  await pro('jobs');
   const r = rank({ all: flag('all') }); console.log(`${page(r)}\n\nOpen jobs/today.html for the page with Apply buttons.`);
 } else if (sub === 'read') {
   const store = loadStore(); const p = own(store, args[1]) ? store[args[1]] : null; if (!p) die(`No listing "${args[1] || ''}". The ids are in jobs/today.md.`);
@@ -322,13 +318,12 @@ if (sub === 'show' || sub === 'list') {
   writeJSON(STATE, st); rerender();
   console.log(sub === 'note' ? '✓ Note added.' : sub === 'dismiss' ? '✓ Dismissed. It won\'t come back.' : '✓ Marked applied and logged.');
 } else if (sub === 'prep') {
-  await pro('apply');
   const id = args[1]; const store = loadStore(); const p = own(store, id) ? store[id] : null; if (!p) die(`No listing "${id || ''}". The ids are in jobs/today.md.`);
   if (p.held) die(`That listing was held by the safety scan (${p.held}).`);
   const f = confined(P('jobs', 'postings', `${id}.txt`)); writeText(f, `${p.title}\n${p.company}\n${p.location || ''}\n\n${p.text}`);
   const t = readJSON(P('jobs', 'today.json'), { matches: [] }).matches.find((m) => m.id === id);
   const a = [path.join(ENGINE, 'commands', 'apply.mjs'), f, '--company', p.company, ...(t?.version ? ['--role', t.version] : [])];
-  try { execFileSync(process.execPath, a, { stdio: 'inherit', env: { ...process.env, LIVING_RESUME_DIR: ROOT, LIVING_RESUME_PRO_NOTED: '1' } }); } catch { process.exit(1); }
+  try { execFileSync(process.execPath, a, { stdio: 'inherit', env: { ...process.env, LIVING_RESUME_DIR: ROOT } }); } catch { process.exit(1); }
   console.log(`\nApply here: ${p.applyUrl || p.url}\nAfter you apply, tell your AI tool "I applied to ${id}".`);
 } else if (sub === 'schedule') {
   const c = goodCrit(); const sc = c.schedule || { days: ['wednesday'], time: '08:00', ai_review: false };

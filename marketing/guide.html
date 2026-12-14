@@ -143,14 +143,14 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./">Living Résumé</a>
-    <nav><a href="./#how">How it works</a><a href="./#plans">Plans</a><a href="./guide" aria-current="page">Guide</a></nav>
+    <nav><a href="./#how">How it works</a><a href="./#free">Free</a><a href="./guide" aria-current="page">Guide</a></nav>
   </header>
 
   <div class="hero">
     <span class="label">Guide · about 30 minutes the first time</span>
     <h1>Never update your résumé again. Here's how.</h1>
     <p>From your LinkedIn to a finished résumé, then kept current as you work. You talk to your AI (Claude or ChatGPT) in plain words; Living Résumé does the work in a folder on your computer and hands you the files. No coding, no account to create.</p>
-    <div class="toc"><a href="#install">Install</a><a href="#check">Check it works</a><a href="#first">First résumé</a><a href="#stronger">Make it stronger</a><a href="#online">Put it online</a><a href="#linkedin">LinkedIn</a><a href="#current">Keep it current</a><a href="#versions">Versions</a><a href="#jobs">Job matches</a><a href="#pro">Pro</a><a href="#say">What to say</a><a href="#help">If something goes wrong</a></div>
+    <div class="toc"><a href="#install">Install</a><a href="#check">Check it works</a><a href="#first">First résumé</a><a href="#stronger">Make it stronger</a><a href="#online">Put it online</a><a href="#linkedin">LinkedIn</a><a href="#current">Keep it current</a><a href="#versions">Versions</a><a href="#jobs">Job matches</a><a href="#say">What to say</a><a href="#help">If something goes wrong</a></div>
   </div>
 
   <section id="install">
@@ -168,12 +168,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
         </ol>
         <p class="note" style="font-size:.9rem;color:var(--muted)">Everything stays in that folder on your computer. Your finished files land there too, under <span class="mono">dist</span>.</p>
       </div>
-      <!-- LAUNCH CHECKLIST (Julie): verify in the ChatGPT desktop app before launch, then fix this card from what you see:
-           1. Is Node.js needed? If yes, add step 0 "Install Node.js from nodejs.org" (and to the Cowork card only if Cowork needs it too).
-           2. Adding the unzipped folder as a marketplace: does the app accept a local folder, and does .agents/plugins/marketplace.json ("./" source) install the plugin? If not, change this card.
-           3. The name to mention: does "@Living Résumé" work? (plugin.json has no verified display-name field yet; see README.)
-           4. Does the app ask for a folder? Does a file attached in the chat reach that folder?
-           Wording follows OpenAI's plugin docs (2026-10-26). Keep this comment until checked. -->
       <div class="way main">
         <span class="tag">No coding · ChatGPT desktop</span>
         <h3>ChatGPT desktop app</h3>
@@ -182,7 +176,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
           <li>Add the unzipped <span class="mono">living-resume-main</span> folder as a marketplace, then install <b>Living Résumé</b> from the <b>Plugins Directory</b>.<div class="path" aria-hidden="true" style="margin-top:6px"><span>Add marketplace</span><i>›</i><span>Plugins Directory</span><i>›</i><span>Install</span></div></li>
           <li>Then pick a folder (<span class="mono">Documents/Résumé</span>) when asked.</li>
           <li>Put your LinkedIn .zip (or old résumé) in that folder.</li>
-          <!-- TODO (fix 10): once the display-name field the app reads is verified, set it in plugin.json and use "mention @Living Résumé". -->
           <li>In a local thread, mention <b>Living Résumé</b> and say <span class="mono">make my résumé from my LinkedIn</span>.</li>
         </ol>
         <p class="note" style="font-size:.9rem;color:var(--muted)">Everything stays in that folder on your computer. Your finished files land there too, under <span class="mono">dist</span>.</p>
@@ -203,7 +196,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
         <pre>/plugin marketplace add ~/Downloads/living-resume-main
 /plugin install living-resume@living-resume-marketplace</pre>
       </div>
-      <!-- Codex plugin commands follow OpenAI's docs (2026-10-26): verify before launch. -->
       <div class="way">
         <span class="tag">Codex</span>
         <h3>OpenAI plugin</h3>
@@ -272,7 +264,7 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
         <span class="num" aria-hidden="true"></span>
         <div class="words">
           <h3 id="stronger">See your score</h3>
-          <p>Your AI grades your résumé against what employers look for, for the job you want next: results, scope, judgment, and how current it is. You get your strongest lines and the three weakest spots, each with a concrete fix.</p><p>Then say "make it stronger." Your AI asks a few honest questions, you answer, and it rewrites only from your answers. It never invents.</p>
+          <p>Your AI grades your résumé against what employers look for, for the job you want next: results, scope, judgment, and how current it is. You get your strongest lines and the three weakest spots, each with a concrete fix.</p><p>Then say "make it stronger." Your AI asks a few honest questions, you answer, and it rewrites from your answers. AI can still get things wrong, so read each new line before you approve it.</p>
         </div>
         <div class="shot">
           <dl class="score">
@@ -288,7 +280,7 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
         <span class="num" aria-hidden="true"></span>
         <div class="words">
           <h3>Approve every line</h3>
-          <p>For each line: <b>Approve</b>, <b>Edit</b>, <b>Reject</b>, or <b>Later</b>. Your AI never invents a title, a number, or a client. If you didn't say it, it doesn't go on your résumé.</p>
+          <p>For each line: <b>Approve</b>, <b>Edit</b>, <b>Reject</b>, or <b>Later</b>. Your AI is told not to invent a title, a number, or a client, but AI can make mistakes. If you didn't say it, reject or edit it: nothing goes on your résumé until you approve it.</p>
         </div>
         <div class="shot">
           <div class="line">
@@ -384,7 +376,7 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
   </section>
 
   <section id="versions">
-    <div class="intro"><span class="label">Versions · one free, more with Pro</span><h2>A version of your résumé for each kind of job.</h2><p>Applying to design engineer and product designer roles? Keep one version for each. A version reorders your approved lines and can use a headline and summary in that job's words. It never adds anything new, so every version stays true.</p></div>
+    <div class="intro"><span class="label">Versions</span><h2>A version of your résumé for each kind of job.</h2><p>Applying to design engineer and product designer roles? Keep one version for each. A version reorders your approved lines and can use a headline and summary in that job's words. It never adds anything new, so every version stays true.</p></div>
     <div class="route">
       <div class="stop">
         <span class="num" aria-hidden="true" style="visibility:hidden"></span>
@@ -403,7 +395,7 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
   </section>
 
   <section id="jobs">
-    <div class="intro"><span class="label">Job matches · Pro</span><h2>A short list of jobs that fit, every week.</h2><p>Say <span class="mono">set up my job search</span>. Your AI asks nine quick questions: titles, contract or full-time, remote, pay, dealbreakers, which companies to watch, and how often. Then you get a page of the jobs that fit your approved résumé best, with an Apply button on each.</p></div>
+    <div class="intro"><span class="label">Job matches</span><h2>A short list of jobs that fit, every week.</h2><p>Say <span class="mono">set up my job search</span>. Your AI asks nine quick questions: titles, contract or full-time, remote, pay, dealbreakers, which companies to watch, and how often. Then you get a page of the jobs that fit your approved résumé best, with an Apply button on each.</p></div>
     <div class="route">
       <div class="stop">
         <span class="num" aria-hidden="true" style="visibility:hidden"></span>
@@ -418,29 +410,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
         </div>
         <div class="shot">
           <figure class="pic"><img src="img/job-matches.png" width="1350" height="900" loading="lazy" alt="A job matches page: the top match, Design Engineer, Design Systems at Fernwood Labs, remote, 88% fit, strong overlap, send your Design Engineer version, with the words the résumé already covers, an Apply button, and a Résumé PDF button."><figcaption>Your job matches page, for a fictional person.</figcaption></figure>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pro">
-    <div class="intro"><span class="label">Pro</span><h2>Upgrade when you're ready to search.</h2><p>Your résumé, every format, LinkedIn updates, and one version are free. Pro adds job matches, unlimited versions, job-by-job tailoring, and removes the small credit link on your web page.</p></div>
-    <div class="route">
-      <div class="stop">
-        <span class="num" aria-hidden="true" style="visibility:hidden"></span>
-        <div class="words">
-          <ol class="steps">
-            <li>Buy Pro on the <a href="./#plans">Plans</a> section of the main page.</li>
-            <li>Your license key arrives by email.</li>
-            <li>Say <span class="mono">activate my license</span> and paste the key when asked.</li>
-            <li>Say <span class="mono">what's next?</span> to start your job search.</li>
-          </ol>
-          <p class="note">Your key is checked with the store, and that's the only time Living Résumé contacts anyone. Say <span class="mono">license status</span> to see your plan.</p>
-        </div>
-        <div class="shot">
-          <div class="you">Activate my license</div>
-          <div class="cl"><p>Paste your license key and I'll activate it.</p></div>
-          <div class="nextcard"><b>Pro is active</b><span>Job matches, unlimited versions, and job-by-job tailoring are on.</span><span class="s">Say: "Set up my job search"</span></div>
         </div>
       </div>
     </div>
@@ -492,14 +461,14 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
       <div><h3>Do I need to know how to code?</h3><p>No. In the Claude or ChatGPT desktop app you only talk. Your AI runs everything and hands you the files.</p></div>
       <div><h3>What do I do next?</h3><p>Every conversation ends with one clear next step, so you always know what to do.</p></div>
       <div><h3>Where is my data?</h3><p>In the folder you chose, on your computer. Nothing is published until you publish it.</p></div>
-      <div><h3>Will it make things up?</h3><p>No. Every public line traces to something you said or a file you gave it, and you approve each one.</p></div>
-      <div><h3>What does it cost?</h3><p>Your résumé, every format, and one tailored version are free. Pro adds job matches, unlimited versions, and job-by-job tailoring.</p></div>
+      <div><h3>Will it make things up?</h3><p>It's built to avoid that, but AI can make mistakes. Each line is meant to trace to something you said or a file you gave it, and nothing goes on your résumé until you approve it, so read every line before you do.</p></div>
+      <div><h3>What does it cost?</h3><p>Nothing. Every feature is free. It's an early release, so use it at your own risk: keep a copy of your original résumé and read every file before you send it.</p></div>
     </div>
   </section>
 
   <footer>
     <span>Living Résumé · Jacobus Company, LLC</span>
-    <span><a href="./">Back to the main page</a> · <a href="./privacy.html">Privacy</a> · <a href="./terms.html">Terms</a></span>
+    <span><a href="./">Back to the main page</a> · <a href="./privacy">Privacy</a> · <a href="./terms">Terms</a></span>
   </footer>
 </div>
 </body>

@@ -63,8 +63,8 @@ export function scanOut(text, rules) {
   text = String(text).replace(INVISIBLE, '');
   const flat = text.replace(/\s+/g, ' ');
   let masked = flat; for (const a of allow) masked = masked.split(a).join(' ');
-  // "Open Brain" also catches OpenBrain / open_brain / Open<newline>Brain; "PRODUCT-TEMPLATE" also catches
-  // PRODUCT_TEMPLATE / PRODUCTTEMPLATE (but not the plain phrase "product template").
+  // "Project Bluejay" also catches ProjectBluejay / project_bluejay / Project<newline>Bluejay; "ACME-CORE" also catches
+  // ACME_CORE / ACMECORE (but not the plain phrase "acme core").
   // Inside a word, one inserted space, dash, or underscore is ignored too ("Blue-jay", "Projec t").
   const esc = (c) => c.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const word = (w) => [...w].map(esc).join('[\\s_-]?');

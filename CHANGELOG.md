@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0 · 2026-12-07 (free release, not yet published)
+- **Free, at your own risk.** Every feature is free: job matches, any number of role versions, job-by-job versions, the capability statement. The license check, the Pro tier, and the store are gone, so the only network calls left are reading the public job boards you choose. The credit link on your web page stays by default; `"credit": false` in `resume/settings.json` removes it.
+- **The build-log scout is gone.** `scout`, its MCP tools, the "check my build logs" command, and the `projectsRoot`, `recording`, and `scout` settings are removed. Add new work with "add this to my résumé" or "catch up my résumé".
+- **Privacy and terms, written for a free tool.** New privacy page and terms of use (use at your own risk, no warranty, limit of liability), a free-use LICENSE, and an updated PRIVACY.md.
+- **Interests import as "Outside of work".** An "Interests" or "Hobbies" heading becomes an Outside of work proposal for the web page and JSON (the PDF only on your word), instead of landing under "Not placed". Other unplaced headings now show the lines under them, not only the heading.
+- The README quick start runs the downloaded folder directly (it isn't on npm). Internal notes and private project names removed from the docs, code comments, and pages.
+
 ## 1.3.0 · 2026-10-26 (release build, not yet published)
 - **Activate Pro from Claude or ChatGPT.** New `license_activate` tool: say "activate my license" and paste the key from your email (it used to need the command line).
 - **Guide, start to finish, with pictures.** Check it works ("what's next?"), make it stronger, versions for each kind of job, job matches, upgrading to Pro, a "what to say" list, and quick fixes when something goes wrong. Real pictures of the PDF, web page, and job matches page, made by the product for a fictional person.

@@ -8,7 +8,7 @@
 //   living-resume review reject-all <prefix>   reject every waiting proposal whose id starts with <prefix>
 //                                              (an earlier import that a new one replaces)
 // Approved/edited proposals are applied to the ledger (old wording kept in history).
-// A proposal is a JSON file in proposals/ (written by the scout skill, by import, or by hand):
+// A proposal is a JSON file in proposals/ (written by your AI tool, by import, or by hand):
 //   { id, kind: "add"|"edit"|"remove", target, section, text, surfaces, reason, evidence, fields, status: "proposed" }
 import fs from 'node:fs';
 import path from 'node:path';
@@ -133,7 +133,7 @@ if (['approved', 'edited', 'rejected'].includes(p.status) && ['approve', 'edit',
   process.exit(1);
 }
 if (cmd === 'reject') { p.status = 'rejected'; p.reason_rejected = rest.join(' ') || ''; p.decided = today(); save(p); console.log(`Rejected ${id}. It won't be suggested again.`); }
-else if (cmd === 'later') { p.status = 'later'; p.decided = today(); save(p); console.log(`Parked ${id} in incubating. The scout brings it back when related work appears.`); }
+else if (cmd === 'later') { p.status = 'later'; p.decided = today(); save(p); console.log(`Parked ${id} in incubating. Review it again any time.`); }
 else if (cmd === 'approve' || cmd === 'edit') {
   const text = cmd === 'edit' ? rest.join(' ') : p.text;
   if (cmd === 'edit' && !text) { console.error('Give the new wording in quotes.'); process.exit(1); }

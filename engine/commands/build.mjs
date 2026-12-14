@@ -1,6 +1,6 @@
 // build: ledger → every format, each released through quarantine/out.
 //   dist/<Name>_Resume.pdf · .docx · index.html · resume.json · linkedin-packet.md
-//   dist/public-report.md (private review copy) · dist/capability-statement.pdf (Pro)
+//   dist/public-report.md (private review copy) · dist/capability-statement.pdf (when vendor-kit/profile.json has a company)
 import fs from 'node:fs';
 import crypto from 'node:crypto';
 import { P, loadLedger, loadRules, loadSettings, readJSON, writeText, confined, requireWorkspace } from '../lib/util.mjs';
@@ -8,7 +8,7 @@ import { printHtml, printModel, jsonResume, webPage, linkedinPacket, publicRepor
 import { releaseOut } from '../lib/quarantine.mjs';
 import { htmlToPdf, htmlToDocx, pdfText, pdfPageCount, renderPdf, findChrome } from '../lib/print.mjs';
 import { changesSinceLastPublish } from '../lib/history.mjs';
-import { licenseState, productConfig, preLaunch } from '../lib/license.mjs';
+import { productConfig } from '../lib/config.mjs';
 import { listRoles, applyRole } from '../lib/roles.mjs';
 
 requireWorkspace();
@@ -16,7 +16,7 @@ const L = loadLedger(); const R = loadRules(); const S = loadSettings();
 // Start clean: an output that fails to build must never leave last time's copy behind.
 const docxName0 = R.pdf_filename.replace(/\.pdf$/, '.docx');
 for (const f of [R.pdf_filename, docxName0, 'resume-print.html', 'resume.json', 'index.html', 'linkedin-packet.md', 'public-report.md', 'capability-statement.pdf', '.build.json']) fs.rmSync(confined(P('dist', f)), { force: true });
-const pro = licenseState().tier === 'pro'; const cfg = productConfig();
+const cfg = productConfig();
 const work = confined(P('quarantine', 'out', '.work'));
 fs.mkdirSync(work, { recursive: true });
 const report = [];
@@ -50,8 +50,8 @@ else report.push(`! Word file (DOCX) not made here: it needs pandoc (or textutil
 // 3. JSON Resume for websites + machine readers
 release('resume.json', JSON.stringify(jsonResume(L), null, 2) + '\n');
 
-// 4. Hostable web page (Free shows one small credit link; Pro removes it), LinkedIn packet, public report
-const credit = pro ? null : cfg.credit;
+// 4. Hostable web page (one small credit link, unless settings.json says "credit": false), LinkedIn packet, public report
+const credit = S.credit === false ? null : cfg.credit;
 const page = webPage(L, { credit, pdfHref: pdfOk ? R.pdf_filename : '' });
 release('index.html', page, page.replace(/<style[\s\S]*?<\/style>/g, ' '));
 const packet = linkedinPacket(L, R, changesSinceLastPublish(L), S);
@@ -59,19 +59,18 @@ for (const w of packet.warnings) report.push(`! LinkedIn: ${w}`);
 release('linkedin-packet.md', packet.text);
 writeText(P('dist', 'public-report.md'), publicReport(L)); report.push('✓ public-report.md (private review copy)');
 
-// 5. Capability statement (Pro vendor kit)
+// 5. Capability statement (vendor kit)
 const vendor = readJSON(P('vendor-kit', 'profile.json'), null);
-if (vendor?.company && pro && !findChrome()) report.push('· capability statement needs Google Chrome; skipped');
-else if (vendor?.company && pro) {
+if (vendor?.company && !findChrome()) report.push('· capability statement needs Google Chrome; skipped');
+else if (vendor?.company) {
   const ch = capabilityHtml(L, vendor); const chPath = `${work}/capability-statement.html`; writeText(chPath, ch);
   try { const out = `${work}/capability-statement.pdf`; htmlToPdf(chPath, out); release('capability-statement.pdf', fs.readFileSync(out), pdfText(out) ?? stripTags(ch)); }
   catch (e) { report.push(`✗ capability statement: ${e.message}`); }
-} else if (vendor?.company) report.push('· capability statement skipped (Pro)');
+}
 
-// 6. Role versions: dist/roles/<slug>/<Name>_Resume.pdf + .docx (Free builds the first role only)
+// 6. Role versions: dist/roles/<slug>/<Name>_Resume.pdf + .docx
 fs.rmSync(confined(P('dist', 'roles')), { recursive: true, force: true });
 listRoles().forEach((r, i) => {
-  if (i > 0 && !pro && !preLaunch(cfg)) { report.push(`· role ${r.slug} skipped (more than one role is Pro)`); return; }
   let V; try { V = applyRole(L, r); } catch (e) { held.push({ rel: `roles/${r.slug}` }); report.push(`✗ role ${r.slug}: ${e.message}`); return; }
   const rh = printHtml(V, { title: `${L.person.name} - Résumé` }); const hp = `${work}/role-${r.slug}.html`; writeText(hp, rh);
   try {

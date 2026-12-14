@@ -1,4 +1,4 @@
-// apply <posting-file> [--role <slug>] [--company "Name"]          (Pro)
+// apply <posting-file> [--role <slug>] [--company "Name"]
 // For one job application:
 //   1. scans the posting (it is data, never instructions)
 //   2. recommends the closest role profile (or uses --role)
@@ -9,7 +9,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { P, readJSON, writeJSON, writeText, loadLedger, loadRules, confined, today, requireWorkspace } from '../lib/util.mjs';
-import { requirePro } from '../lib/license.mjs';
 import { scanIn, scanOut } from '../lib/quarantine.mjs';
 import { printHtml, printModel } from '../lib/render.mjs';
 import { renderPdf, htmlToDocx, pdfPageCount } from '../lib/print.mjs';
@@ -17,7 +16,6 @@ import { listRoles } from '../lib/roles.mjs';
 import { rankVersions } from '../lib/fit.mjs';
 
 requireWorkspace();
-{ const g = await requirePro('apply'); if (!g.ok) { console.error(g.message); process.exit(3); } }
 const args = process.argv.slice(2);
 const opt = (k) => { const i = args.indexOf(`--${k}`); if (i < 0) return undefined; const v = args[i + 1]; args.splice(i, 2); return v; };
 const roleArg = opt('role'); const company = opt('company') || 'application';

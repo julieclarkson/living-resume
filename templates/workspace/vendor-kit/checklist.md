@@ -1,6 +1,6 @@
 # Vendor kit: checklist and paths tracker
 
-Private. The capability statement (`dist/capability-statement.pdf`, Pro) is generated from the ledger and `vendor-kit/profile.json` on every build.
+Private. The capability statement (`dist/capability-statement.pdf`, needs Google Chrome) is generated from the ledger and `vendor-kit/profile.json` on every build.
 
 ## Vendor packet (have these ready before procurement asks)
 | Item | Status | Notes |

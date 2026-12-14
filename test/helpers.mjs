@@ -1,4 +1,4 @@
-// Test helpers: temp workspaces, a CLI runner, a tiny zip writer, and a fake Polar server.
+// Test helpers: temp workspaces, a CLI runner, and a tiny zip writer.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -37,35 +37,9 @@ export function zip(entries) {
   return Buffer.concat([...locals, cd, end]);
 }
 
-// Fake Polar customer-portal license-key API. `keys` maps key → { status, expires_at, benefit_id, limit }.
-export async function fakePolar(keys) {
-  const calls = [];
-  const server = http.createServer((req, res) => {
-    let body = ''; req.on('data', (c) => (body += c));
-    req.on('end', () => {
-      const j = JSON.parse(body || '{}'); const ep = req.url.split('/').pop(); calls.push({ ep, body: j });
-      const k = keys[j.key];
-      const send = (code, obj) => { res.writeHead(code, { 'Content-Type': 'application/json' }); res.end(obj === undefined ? '' : JSON.stringify(obj)); };
-      if (!k || j.organization_id !== 'org_test') return send(404, { detail: 'License key not found.' });
-      const lk = { id: 'lk_1', status: k.status, expires_at: k.expires_at ?? null, benefit_id: k.benefit_id ?? 'ben_test', key: j.key };
-      if (ep === 'activate') return k.limit === false ? send(403, { detail: 'License key activation not supported' }) : send(200, { id: 'act_1', license_key_id: 'lk_1', label: j.label, license_key: lk });
-      if (ep === 'validate') return send(200, lk);
-      if (ep === 'deactivate') { res.writeHead(204); return res.end(); }
-      send(404, {});
-    });
-  });
-  await new Promise((r) => server.listen(0, '127.0.0.1', r));
-  return { url: `http://127.0.0.1:${server.address().port}`, calls, close: () => new Promise((r) => server.close(r)) };
-}
-
-export function storeConfig(dir, extra = {}) {
-  const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'product.config.json'), 'utf8'));
-  cfg.store = { ...cfg.store, organizationId: 'org_test', benefitId: 'ben_test', checkoutUrl: 'https://buy.example.test/pro', ...extra };
-  const p = path.join(dir, 'product.config.test.json'); fs.writeFileSync(p, JSON.stringify(cfg)); return p;
-}
 export const hasChrome = async () => !!(await import('../engine/lib/print.mjs')).findChrome();
 
-// Async runner (needed when the test process itself serves the fake Polar API).
+// Async runner (needed when the test process itself serves a fake job board).
 import { spawn } from 'node:child_process';
 export function cliAsync(args, { dir, env = {} } = {}) {
   return new Promise((resolve) => {

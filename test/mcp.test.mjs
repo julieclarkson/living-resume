@@ -115,7 +115,7 @@ test('resume_init with the folder the user picked: later tools use that folder; 
   } finally { s.close(); }
 });
 
-// ── Loop 2: remembered workspace, write tools, text instead of a file, guide, scout hidden ──
+// ── Loop 2: remembered workspace, write tools, text instead of a file, guide ──
 const call = async (s, name, args = {}) => { const r = await s.req('tools/call', { name, arguments: args }); return { err: r.result.isError, text: r.result.content[0].text }; };
 
 test('the folder picked at resume_init is remembered: a second server process (next conversation) finds it', async () => {
@@ -212,18 +212,15 @@ test('text instead of a file: import, apply and jobs_add save the text in quaran
   } finally { s.close(); }
 });
 
-test('resume_guide returns the skill; scout tools are listed only when projectsRoot is set; MCP output has no CLI-only lines', async () => {
+test('resume_guide returns the skill; no scout tools; MCP output has no CLI-only lines', async () => {
   const dir = workspace('mcp-guide');
   const s = session(dir);
   try {
     const init = await s.req('initialize', {}); assert.match(init.result.instructions, /resume_guide/); assert.match(init.result.instructions, /out of 100/);
     const g = await call(s, 'resume_guide'); assert.equal(g.err, false); assert.match(g.text, /## First run/); assert.doesNotMatch(g.text, /^---\nname:/m);
-    let names = (await s.req('tools/list', {})).result.tools.map((t) => t.name);
+    const names = (await s.req('tools/list', {})).result.tools.map((t) => t.name);
     assert.ok(!names.includes('resume_scout') && !names.includes('resume_scout_inbox'));
     for (const n of ['resume_propose', 'resume_fix_role', 'resume_set_target', 'resume_guide']) assert.ok(names.includes(n), n);
-    const sp = path.join(dir, 'resume', 'settings.json'); const S = JSON.parse(fs.readFileSync(sp, 'utf8')); S.projectsRoot = '../projects'; fs.writeFileSync(sp, JSON.stringify(S));
-    names = (await s.req('tools/list', {})).result.tools.map((t) => t.name);
-    assert.ok(names.includes('resume_scout') && names.includes('resume_scout_inbox'));
     fs.writeFileSync(path.join(dir, 'p.txt'), 'Engineer. TypeScript.');
     const ap = await call(s, 'resume_apply', { posting: 'p.txt' }); assert.doesNotMatch(ap.text, /Configure it before release/);
   } finally { s.close(); }

@@ -1,33 +1,10 @@
 {
-  "about": "Product identity and the Polar store. Fill organizationId, benefitId, checkoutUrl and portalUrl after creating the Pro product in Polar. Until organizationId is set, Pro activation is closed and everyone runs Free.",
+  "about": "Product identity. Living Résumé is free: no license, store, or account. The credit link shows on the web page unless the workspace's resume/settings.json says \"credit\": false.",
   "productId": "living-resume",
   "name": "Living Résumé",
   "homepage": "https://living-resume.julieclarkson.com",
   "credit": {
     "text": "Kept current with Living Résumé",
     "url": "https://living-resume.julieclarkson.com/?ref=credit"
-  },
-  "store": {
-    "provider": "polar",
-    "apiBase": "https://api.polar.sh",
-    "organizationId": "",
-    "benefitId": "",
-    "checkoutUrl": "",
-    "portalUrl": "",
-    "metadata": {
-      "app": "living-resume",
-      "sku": "living-resume-pro-annual",
-      "tier": "pro",
-      "type": "subscription",
-      "app_url": "https://living-resume.julieclarkson.com"
-    }
-  },
-  "proFeatures": {
-    "scout": "The monthly scout that reads your case-study-maker build history",
-    "apply": "Best-fit résumé version for each job application, with a coverage report",
-    "jobs": "Daily job matches from the companies you choose, ranked against your approved résumé",
-    "roles": "More than one role profile",
-    "capability": "One-page capability statement and vendor kit",
-    "no-credit": "No credit link on your web page"
   }
 }

@@ -1,4 +1,4 @@
-// Vendored from PRODUCT-TEMPLATE/core/mcp/sanitize.js (commit f047d6b, 2026-06-10). Do not edit here; update the source and re-vendor.
+// Vendored from a shared MCP core (2026-06-10). Keep it in step with that source.
 /**
  * Response shaping: bounded sizes + content scan patterns used by the
  * quarantine pipeline. Module-agnostic — moves verbatim from the per-module

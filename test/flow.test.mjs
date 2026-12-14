@@ -1,9 +1,9 @@
-// End to end: init → import → review → build → check, Free vs Pro surfaces.
+// End to end: init → import → review → build → check, every feature free.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
-import { cli, workspace, ROOT, hasChrome, storeConfig } from './helpers.mjs';
+import { cli, workspace, ROOT, hasChrome } from './helpers.mjs';
 
 const SAMPLE = path.join(ROOT, 'examples', 'sample-resume.txt');
 const chrome = await hasChrome();
@@ -82,7 +82,7 @@ test('a proposal cannot smuggle visibility or private fields through "fields"', 
   assert.equal(c.visibility, 'public'); assert.equal(c.issuer, 'Org'); assert.deepEqual(c.surfaces, ['web', 'pdf', 'linkedin', 'json']);
 });
 
-test('build + check pass on a fresh import (Free: credit link on the web page only)', { skip: !chrome && 'no Chrome/Chromium' }, () => {
+test('build + check pass on a fresh import (credit link on the web page only, and it can be turned off)', { skip: !chrome && 'no Chrome/Chromium' }, () => {
   const dir = workspace('build');
   cli(['import', SAMPLE], { dir });
   const prefix = fs.readdirSync(path.join(dir, 'proposals'))[0].replace(/-\d{3}\.json$/, '');
@@ -108,14 +108,14 @@ test('check fails when a private name reaches a public line', () => {
   const c = cli(['check'], { dir }); assert.notEqual(c.code, 0); assert.match(c.out, /private term "Project Falcon"/);
 });
 
-test('Pro features say so on Free and change nothing', () => {
-  const dir = workspace('gate'); const env = { LIVING_RESUME_PRODUCT_CONFIG: storeConfig(dir) };
-  fs.writeFileSync(path.join(dir, 'posting.txt'), 'We are hiring a product designer.');
-  const s = cli(['scout'], { dir, env }); assert.equal(s.code, 3); assert.match(s.out, /part of Living Résumé Pro/);
-  const t = cli(['apply', path.join(dir, 'posting.txt'), '--company', 'Acme'], { dir, env }); assert.equal(t.code, 3);
-  const pre = cli(['license', 'status'], { dir }); assert.match(pre.out, /Pre-launch: Pro features are unlocked/);
-  assert.ok(!fs.existsSync(path.join(dir, 'applications')));
-  assert.ok(!fs.existsSync(path.join(dir, 'scout', 'state.json')));
+test('the credit link turns off with "credit": false in settings', { skip: !chrome && 'no Chrome/Chromium' }, () => {
+  const dir = workspace('nocredit');
+  cli(['import', SAMPLE], { dir });
+  const prefix = fs.readdirSync(path.join(dir, 'proposals'))[0].replace(/-\d{3}\.json$/, '');
+  cli(['review', 'approve-all', prefix], { dir });
+  const sp = path.join(dir, 'resume', 'settings.json'); const S = JSON.parse(fs.readFileSync(sp, 'utf8')); S.credit = false; fs.writeFileSync(sp, JSON.stringify(S));
+  const b = cli(['build'], { dir }); assert.equal(b.code, 0, b.out);
+  assert.doesNotMatch(fs.readFileSync(path.join(dir, 'dist', 'index.html'), 'utf8'), /Kept current with Living Résumé/);
 });
 
 test('commands outside a workspace explain how to start', () => {

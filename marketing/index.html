@@ -72,11 +72,6 @@ section{padding-block:72px;border-top:1px solid var(--rule)}
 .split > div{display:grid;gap:10px;align-content:start;min-width:0}
 ul.plain{margin:0;padding-left:18px;display:grid;gap:6px}
 
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.plan{border:1px solid var(--rule);border-radius:14px;padding:26px;display:grid;gap:14px;align-content:start;background:var(--card)}
-.plan.pro{border-color:var(--accent)}
-.plan .price{font-size:1.6rem;color:var(--ink);font-weight:600;letter-spacing:-.01em}
-.plan ul{margin:0;padding-left:18px;display:grid;gap:6px}
 
 pre{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;overflow-x:auto;font-family:var(--mono);font-size:.82rem;color:var(--ink);line-height:1.7}
 .faq{display:grid;gap:26px}.faq div{display:grid;gap:6px}
@@ -94,7 +89,7 @@ pre{margin:0;background:var(--card);border:1px solid var(--rule);border-radius:1
 footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--muted);font-size:.9rem;display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
 
 @media (max-width:880px){
-  .hero,.split,.plans,.ways,.more{grid-template-columns:1fr}
+  .hero,.split,.ways,.more{grid-template-columns:1fr}
   .hero{gap:40px;padding-block:32px 56px}
   .steps{grid-template-columns:1fr 1fr}
   nav{display:none}
@@ -107,7 +102,7 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
 <div class="wrap">
   <header class="top">
     <a class="brand" href="#">Living Résumé</a>
-    <nav><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#plans">Plans</a><a href="#install">Install</a><a href="guide">Guide</a></nav>
+    <nav><a href="#how">How it works</a><a href="#privacy">Privacy</a><a href="#free">Download</a><a href="#install">Install</a><a href="guide">Guide</a></nav>
   </header>
 
   <div class="hero">
@@ -171,7 +166,7 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
     <div class="split">
       <div><span class="label">Job matches</span><h2>Stop scrolling job boards. Get the few that fit, every week.</h2></div>
       <div>
-        <p>Tell your AI tool what you want in your own words: "remote contract work as a design engineer, nothing in crypto." Name the companies you'd love to work with. Before it searches, it asks a few questions so you can be specific. Then, every week (or as often as you choose), it checks their open listings, screens out what doesn't fit, and scores the rest against your approved résumé.</p>
+        <p>Tell your AI tool what you want in your own words: "remote design engineer roles, nothing in crypto." Name the companies you'd love to work with. Before it searches, it asks a few questions so you can be specific. Then, every week (or as often as you choose), it checks their open listings, screens out what doesn't fit, and scores the rest against your approved résumé.</p>
         <p>You get one short page. Each match shows how much of the listing your résumé already covers, how confident that fit is, what the listing asks for that your résumé doesn't show, and which version of your résumé to send. Then Apply. It never applies for you, and it never adds a skill to your résumé to look like a better fit.</p>
         <p>Pick a match and say "help me reach someone there." Your AI finds the posting, asks who you already know at the company, looks up the likely hiring manager from public sources, and drafts one short note from your approved lines. You send it.</p>
       </div>
@@ -197,43 +192,15 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
           <li>A private-names list blocks internal project, client, and repo names from every public file.</li>
           <li>No phone number on public surfaces by default, and stray emails are caught.</li>
           <li>Imported files and job postings are treated as data, never as instructions to your AI.</li>
-          <li>No account, no server, no tracking. The only network calls are the Pro license check and, if you use job matches, reading the public job listings of the companies you chose. Your résumé never leaves your computer.</li>
+          <li>No account, no server, no tracking. The only network calls are reading the public job listings of the companies you chose, and only if you use job matches. Your résumé never leaves your computer.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <section id="plans">
-    <div class="intro"><span class="label">Plans</span><h2>Free for your résumé. Pro for the search.</h2></div>
-    <div class="plans">
-      <div class="plan">
-        <h3>Free</h3>
-        <div class="price">$0</div>
-        <ul>
-          <li>Import from LinkedIn or your résumé</li>
-          <li>Résumé inbox with an honest hiring rubric</li>
-          <li>Approve, edit, reject, or save every line</li>
-          <li>One role profile</li>
-          <li>PDF, DOCX, web page, JSON Resume, LinkedIn packet</li>
-          <li>Privacy checks and publish to your site</li>
-          <li>A small credit link on your web page (never on the PDF)</li>
-        </ul>
-      </div>
-      <div class="plan pro">
-        <h3>Pro</h3>
-        <div class="price">Yearly</div>
-        <ul>
-          <li>Everything in Free, with no credit link</li>
-          <li>Weekly job matches from the companies you choose, with fit, overlap, and an Apply button</li>
-          <li>A next-step card for each job you pick: the posting, the likely person, and a note to send</li>
-          <li>Unlimited role profiles</li>
-          <li>Best-fit version for each job application, with a coverage report and cover note</li>
-          <li>Monthly scout from your Case Study Maker build history</li>
-          <li>One-page capability statement and vendor kit for contract work</li>
-        </ul>
-        <p class="works">Sold through Polar. Your license works offline and you manage it in Polar's customer portal.</p>
-      </div>
-    </div>
+  <section id="free">
+    <div class="intro"><span class="label">Free</span><h2>Free, and early. Use it at your own risk.</h2><p>Every feature is free, with no account and no sign-up. Living Résumé is an early release that is still being tested, so keep a copy of your original résumé and read every file it builds before you send it. See the <a href="terms">terms</a>.</p></div>
+    <p style="margin-top:14px"><a class="btn" href="https://github.com/julieclarkson/living-resume/archive/refs/heads/main.zip">Download free from GitHub</a> <span class="works" style="margin-left:10px">or see the code at <a href="https://github.com/julieclarkson/living-resume">github.com/julieclarkson/living-resume</a></span></p>
   </section>
 
   <section id="install">
@@ -250,12 +217,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
           <li>Say <span class="mono">make my résumé from my LinkedIn</span>.</li>
         </ol>
       </div>
-      <!-- LAUNCH CHECKLIST (Julie): verify in the ChatGPT desktop app before launch, then fix this card from what you see:
-           1. Is Node.js needed? If yes, add step 0 "Install Node.js from nodejs.org" (and to the Cowork card only if Cowork needs it too).
-           2. Adding the unzipped folder as a marketplace: does the app accept a local folder, and does .agents/plugins/marketplace.json ("./" source) install the plugin? If not, change this card.
-           3. The name to mention: does "@Living Résumé" work? (plugin.json has no verified display-name field yet; see README.)
-           4. Does the app ask for a folder? Does a file attached in the chat reach that folder?
-           Wording follows OpenAI's plugin docs (2026-10-26). Keep this comment until checked. -->
       <div class="way">
         <span class="tag">No coding · ChatGPT desktop</span>
         <h3>ChatGPT desktop app</h3>
@@ -264,7 +225,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
           <li>Add the unzipped <span class="mono">living-resume-main</span> folder as a marketplace, then install <b>Living Résumé</b> from the <b>Plugins Directory</b>.</li>
           <li>Pick a folder for your résumé when asked, for example <span class="mono">Documents/Résumé</span>.</li>
           <li>Put your LinkedIn .zip (or old résumé) in that folder.</li>
-          <!-- TODO (fix 10): once the display-name field the app reads is verified, set it in plugin.json and use "mention @Living Résumé". -->
           <li>In a local thread, mention <b>Living Résumé</b> and say <span class="mono">make my résumé from my LinkedIn</span>.</li>
         </ol>
       </div>
@@ -283,7 +243,6 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
         <pre>/plugin marketplace add ~/Downloads/living-resume-main
 /plugin install living-resume@living-resume-marketplace</pre>
       </div>
-      <!-- Codex plugin commands follow OpenAI's docs (2026-10-26): verify before launch. -->
       <div>
         <p>Codex</p>
         <pre>codex plugin marketplace add ~/Downloads/living-resume-main</pre>
@@ -295,9 +254,9 @@ footer{border-top:1px solid var(--rule);padding-block:36px 56px;color:var(--mute
       </div>
       <div>
         <p>Or the command line</p>
-        <pre>npx living-resume init
-npx living-resume import ~/Downloads/linkedin.zip</pre>
-        <p class="works">After the npm package is published. Needs Node.js 18 or newer.</p>
+        <pre>cd ~/Downloads/living-resume-main && node cli/living-resume.mjs init
+cd ~/Downloads/living-resume-main && node cli/living-resume.mjs import ~/Downloads/linkedin.zip</pre>
+        <p class="works">From the unzipped folder. Needs Node.js 18 or newer.</p>
       </div>
     </div>
     </div>
@@ -308,16 +267,18 @@ npx living-resume import ~/Downloads/linkedin.zip</pre>
     <div class="faq">
       <div><h3>How do I keep my résumé updated without doing it myself?</h3><p>Say "add this to my résumé" when you finish something, or "catch up my résumé" and your AI suggests items from what it already knows. You approve them in a minute, and every format rebuilds from the same source.</p></div>
       <div><h3>Does it work with ChatGPT?</h3><p>Yes. Install it as a plugin in the ChatGPT desktop app and use it in a local thread, with no coding. It's the same Living Résumé as in Claude: the same files, the same checks, and you approve every line.</p></div>
-      <div><h3>Can it find jobs for me?</h3><p>Yes, with Pro. Say what you're looking for and which companies you like. On the schedule you choose, you get the listings that fit your approved résumé best, with an Apply button on each. The search itself runs on your computer with no AI tokens. It reads public job listings only, never your email, and never logs in to a job site for you.</p></div>
-      <div><h3>Will it make things up?</h3><p>No. Every public line needs evidence, and new lines are proposals until you approve them. Say "make it stronger" for honest coaching: it asks, you answer, and it never invents.</p></div>
+      <div><h3>Can it find jobs for me?</h3><p>Yes. Say what you're looking for and which companies you like. On the schedule you choose, you get the listings that fit your approved résumé best, with an Apply button on each. The search itself runs on your computer with no AI tokens. It reads public job listings only, never your email, and never logs in to a job site for you.</p></div>
+      <div><h3>Will it make things up?</h3><p>It's built to avoid that, but AI can make mistakes, so check every line before you use it. Living Résumé asks for evidence behind each line, and nothing new goes on your résumé until you approve it. Say "make it stronger" and it asks you questions and works from your answers instead of writing claims for you. The final résumé is your responsibility.</p></div>
       <div><h3>Can it update LinkedIn for me?</h3><p>LinkedIn doesn't allow automated profile edits, so you get a paste-ready packet trimmed to LinkedIn's limits, with what changed since last time.</p></div>
+      <div><h3>What does it cost?</h3><p>Nothing. Every feature is free, with no account and no sign-up.</p></div>
+      <div><h3>Is it finished?</h3><p>Not yet. It's an early release that is still being tested, so use it at your own risk: keep a copy of your original résumé and read every file before you send it. Your review helps decide what gets fixed next.</p></div>
       <div><h3>Do recruiters' AI agents see it?</h3><p>Your web page carries JSON Resume and schema.org Person data at a stable address, which is what search engines and agents read.</p></div>
     </div>
   </section>
 
   <footer>
     <span>Living Résumé by Jacobus Company, LLC</span>
-    <span><a href="/llms.txt">llms.txt</a> · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a></span>
+    <span><a href="/llms.txt">llms.txt</a> · <a href="privacy">Privacy</a> · <a href="terms">Terms</a></span>
   </footer>
 </div>
 </body>
