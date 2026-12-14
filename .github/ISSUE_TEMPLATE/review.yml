@@ -1,0 +1,50 @@
+name: Leave a review
+description: Rate Living Résumé and tell Julie what worked and what didn't.
+title: "Review: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for trying Living Résumé. **This review is public**, so please don't paste your résumé, contact details, or anything you want to keep private.
+  - type: dropdown
+    id: rating
+    attributes:
+      label: Your rating
+      options:
+        - "★★★★★  5 - Love it"
+        - "★★★★☆  4 - Really good"
+        - "★★★☆☆  3 - It's okay"
+        - "★★☆☆☆  2 - Needs work"
+        - "★☆☆☆☆  1 - Didn't work for me"
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: Where did you use it?
+      options:
+        - Claude
+        - ChatGPT
+        - Claude Code, Codex, Cursor, or VS Code
+        - Other
+    validations:
+      required: false
+  - type: textarea
+    id: worked
+    attributes:
+      label: What worked?
+    validations:
+      required: true
+  - type: textarea
+    id: didnt
+    attributes:
+      label: What didn't work or was confusing?
+    validations:
+      required: false
+  - type: checkboxes
+    id: quote
+    attributes:
+      label: Quote permission
+      options:
+        - label: Julie may quote this review on the Living Résumé website.
+          required: false
